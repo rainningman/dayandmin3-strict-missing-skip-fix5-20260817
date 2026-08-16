@@ -1,0 +1,27 @@
+{
+  "allowed_scope": "read-only semantics/evidence/contracts/tests only",
+  "chatgpt2_verdict_input": "fix2 BLOCK; HIGH=1, MEDIUM=2",
+  "evidence_directory_user_reported": "update/coverage_root_cause_20260816",
+  "fix3_scope": "PIT source-to-membership row derivation; independent repair source/tree row lineage; authoritative 38 missing-keyset binding",
+  "forbidden": [
+    "Qlib read",
+    "repair overlay construction",
+    "Provider modification",
+    "larger/full staging",
+    "materialize",
+    "publish",
+    "training",
+    "Test",
+    "prediction",
+    "backtest"
+  ],
+  "membership_boundary": "2022 daily trading only proves static start is not a data-availability lower bound; membership semantics requires real PIT/source-lineage plus deterministic row-level equality",
+  "reported_classes": {
+    "INSTRUMENT_METADATA_CONTRADICTION": 2,
+    "MINUTE_ALL_NONFINITE_BUT_DAILY_TRADED": 20,
+    "NOT_ACTIVE_ON_DATE": 16
+  },
+  "reported_missing_instrument_date_rows": 38,
+  "schema_version": 2,
+  "source": "user-reported local root-cause evidence and ChatGPT2 audit result; no local Qlib evidence files were read by ChatGPT1"
+}

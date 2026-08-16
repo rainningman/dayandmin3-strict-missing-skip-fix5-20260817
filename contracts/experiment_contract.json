@@ -1,0 +1,60 @@
+{
+  "task_id": "csi300_15m_direct_20260816",
+  "run_id": "r1_20260816_qlib_direct",
+  "git_commit": "b6e0b331e599e04d748d71acb202b5814357c5d2",
+  "source_snapshot": {
+    "mode": "selected_worktree_snapshot",
+    "worktree_dirty": true,
+    "note": "工作树存在既有修改；ChatGPT1/2 必须以 source_package.zip SHA256 为代码事实来源，不得只审 HEAD。"
+  },
+  "provider": {
+    "name": "Qlib binary Provider",
+    "uri": "C:\\qlib-work\\.qlib\\qlib_data\\cn_data_15min",
+    "frequency": "15min",
+    "universe": "csi300",
+    "observed_calendar_labels": "每个交易日 09:30,09:45,...,14:45，共16个",
+    "status": "READABLE_UNAUDITED",
+    "known_gap": "15:00 标签尚未核实"
+  },
+  "universe": "CSI300（instruments\\csi300.txt，预期300标的；不含北交所）",
+  "feature_cutoff": "T日 14:45:00 Asia/Shanghai；任何模型输入不得晚于此时点",
+  "label_definition": "label = close(T+1) / close(T) - 1；标签不得进入T日14:45输入",
+  "window": "T-2、T-1、T各15根15分钟Bar，共45根；序列270维 + RAW31 = 301维",
+  "splits": {
+    "train": "2016-01-04 ~ 2022-06-30",
+    "purge_1": "2022-07-01 ~ 2022-07-04",
+    "valid": "2022-07-05 ~ 2022-12-30",
+    "purge_2": "2023-01-03 ~ 2023-01-04",
+    "test": "2023-01-05 ~ 2026-01-05",
+    "status": "继承现有开发合同；本任务只允许Provider审计、映射门禁和Train/Valid解锁"
+  },
+  "execution": {
+    "status": "LOCKED_UNTIL_TRAIN_VALID_AND_SEPARATE_EXECUTION_AUDIT",
+    "signal_time": "14:45",
+    "price": "同日收盘研究代理，非生产成交保证",
+    "fee_bps": 5,
+    "slippage_bps": 0,
+    "benchmark": "待正式回测合同单独冻结"
+  },
+  "resource_limits": {
+    "ram_gb": 32,
+    "vram_gb": 16,
+    "disk_gb": 100,
+    "single_writer": true
+  },
+  "output_policy": {
+    "root": "update\\handoff\\csi300_15m_direct_20260816",
+    "overwrite": false,
+    "resume": true,
+    "preserve_raw_base_old_outputs_active_model": true
+  },
+  "gates": {
+    "provider_manifest": true,
+    "provider_quality_report": true,
+    "source_hash": true,
+    "sixteen_to_fifteen_coordinate_mapping": true,
+    "twenty_trading_day_benchmark": true,
+    "train_valid_only_after_benchmark": true,
+    "test_and_backtest_locked": true
+  }
+}

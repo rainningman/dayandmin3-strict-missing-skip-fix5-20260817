@@ -1,0 +1,105 @@
+{
+  "schema_version": 5,
+  "candidate": "DayAndMin3_ModelB_StrictMissingDataSkip_ChatGPT1_fix5_20260817",
+  "parent_candidate": "DayAndMin3_ModelB_StrictMissingDataSkip_ChatGPT1_fix4_20260817",
+  "parent_zip_sha256": "55D3247FBCAA2C558F9DA3EC7F738AA052754A4E17E505E75D4FBA7FD1DEA698",
+  "scope": "fail-close out-of-scope date/instrument rows before per-(instrument,date) strict-skip aggregation; pure tests only",
+  "excluded": [
+    "candidate_manifest.json",
+    ".pytest_cache/**",
+    "__pycache__/**",
+    "*.pyc"
+  ],
+  "file_count": 16,
+  "files": [
+    {
+      "path": "LOCAL_TEST_COMMANDS.ps1",
+      "sha256": "5f8e7d6c4fd042f383294ed8f273ce8b832ff4f2b0bbcdb3eba2f7f39845152f",
+      "size_bytes": 1394
+    },
+    {
+      "path": "README_CANDIDATE.md",
+      "sha256": "2502121d556ed0302fe6cb4c1cc85d76522d7ef624b22e680389dca6eab58561",
+      "size_bytes": 1055
+    },
+    {
+      "path": "TEST_RESULTS.log",
+      "sha256": "5fe65711861d09a867e9310133e0379037c9b034cfd0c87cc512d7a60b0f4b30",
+      "size_bytes": 307
+    },
+    {
+      "path": "candidate.patch",
+      "sha256": "82794e6c939a30ce3642fdb80d8a699762c499dfc61a23f7457aedd5c0db11bb",
+      "size_bytes": 10362
+    },
+    {
+      "path": "configs/model_b_15m_provider_1445.json",
+      "sha256": "6b9b1c20d700e10f876a409af3da55a0afbf89f5394efb6a496f8742d2545634",
+      "size_bytes": 2189
+    },
+    {
+      "path": "contracts/experiment_contract.json",
+      "sha256": "be4ab370f1e32085139aff99e8d6c3701b1cedabd7243b28656a52df0febfed0",
+      "size_bytes": 2276
+    },
+    {
+      "path": "contracts/model_b_repair_evidence_schema.json",
+      "sha256": "bffacdffa2cce855c74859b297fb6b0bba9263adfada3a4cfb1536170eaebdc9",
+      "size_bytes": 2692
+    },
+    {
+      "path": "contracts/model_b_universe_contract.json",
+      "sha256": "e003d5ff22fd5cb012912804803b1add0a7f43707b4501f59f71b28b72f3aec2",
+      "size_bytes": 2565
+    },
+    {
+      "path": "evidence_input_manifest.json",
+      "sha256": "6629865f915e22eadbe06b59261146f9105225ea6336be024da16a51d8a58b48",
+      "size_bytes": 1139
+    },
+    {
+      "path": "tests/test_model_b_15m_provider_candidate.py",
+      "sha256": "601114faf73df29ce12a16f27039a1929f9653d7f4d8ddd7168ec8bcea972bc4",
+      "size_bytes": 39084
+    },
+    {
+      "path": "tests/test_model_b_root_cause_semantics.py",
+      "sha256": "d5108c05bb938ead8e742290e9481ca093e25c032e7e56d13f1736027db1dfd6",
+      "size_bytes": 30462
+    },
+    {
+      "path": "tools/audit_csi300_interval_semantics.py",
+      "sha256": "b2ee1878c04a42eb7d0aa84fa1e128ac8c2419fe1ea53f2cb9f2d9df6a8adf53",
+      "size_bytes": 30653
+    },
+    {
+      "path": "tools/build_model_b_15m_provider_staging.py",
+      "sha256": "279911b5cefea37eec9d0b00d1f38078822e22ddb2058fe37b81456539a81647",
+      "size_bytes": 48331
+    },
+    {
+      "path": "tools/materialize_model_b_15m_provider_bin.py",
+      "sha256": "9c38f207fa6d2de10cdb228af1194c1111ed6b694a321d16844c7cd1a157a4be",
+      "size_bytes": 31644
+    },
+    {
+      "path": "tools/publish_model_b_15m_provider.py",
+      "sha256": "4d9c118ef26ebbfb31e147df031321bcc5f3cab216bfd77e01ff69f4fe0a9f36",
+      "size_bytes": 3608
+    },
+    {
+      "path": "tools/validate_model_b_repair_evidence.py",
+      "sha256": "3818a14301899929e909a88b7dc08884174e953d02544a1e948b55f8b97d253f",
+      "size_bytes": 19390
+    }
+  ],
+  "test_results": {
+    "fix5_targeted": "9 passed, 29 deselected in 1.03s",
+    "root_cause_semantics": "51 passed in 0.64s",
+    "compileall": "PASS",
+    "cli_help": "3/3 PASS",
+    "full_staging_fixture": "NOT_EXECUTED",
+    "real_qlib": "NOT_EXECUTED"
+  },
+  "prohibited_operations_executed": false
+}

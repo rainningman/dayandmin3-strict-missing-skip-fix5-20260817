@@ -1,0 +1,178 @@
+diff -ruN '--exclude=candidate.patch' '--exclude=candidate_manifest.json' '--exclude=__pycache__' '--exclude=*.pyc' '--exclude=.pytest_cache' a/LOCAL_TEST_COMMANDS.ps1 b/LOCAL_TEST_COMMANDS.ps1
+--- a/LOCAL_TEST_COMMANDS.ps1	2026-08-16 17:30:47.208715770 +0000
++++ b/LOCAL_TEST_COMMANDS.ps1	2026-08-16 17:33:19.272715770 +0000
+@@ -1,11 +1,11 @@
+ $PY = 'C:\Users\65007\anaconda3\envs\qlib_env\python.exe'
+ $env:PYTHONPATH = (Get-Location).Path
+ 
+-# fix4 可控纯测试；禁止 full_staging_fixture 与任何真实 Qlib 读取。
++# fix5 可控纯测试；禁止 full_staging_fixture 与任何真实 Qlib 读取。
+ & $PY -m pytest -q -p no:cacheprovider `
+   tests\test_model_b_15m_provider_candidate.py `
+-  -k 'duplicate_minute_skips_only or unexpected_minute_coordinate_skips_only or unassignable_schema_error or incomplete_instrument_day_has_no_feature_row or coverage_denominator_stays_300 or feature_eligibility_blocks_45bar or missing_nonfirst_whole_slot_is_skipped_without_fill or partial_or_nan_slot_is_rejected or exact_15_real_bars or first_slot_and_inf'
+-if ($LASTEXITCODE -ne 0) { throw 'fix4 targeted tests failed' }
++  -k 'out_of_scope_date_row or out_of_scope_instrument_row or local_bad_instrument_still_skips or duplicate_minute_skips_only or unexpected_minute_coordinate_skips_only or unassignable_schema_error or coverage_denominator_stays_300 or feature_eligibility_blocks_45bar or exact_15_real_bars'
++if ($LASTEXITCODE -ne 0) { throw 'fix5 targeted tests failed' }
+ 
+ & $PY -m pytest -q -p no:cacheprovider tests\test_model_b_root_cause_semantics.py
+ if ($LASTEXITCODE -ne 0) { throw 'root-cause semantics tests failed' }
+diff -ruN '--exclude=candidate.patch' '--exclude=candidate_manifest.json' '--exclude=__pycache__' '--exclude=*.pyc' '--exclude=.pytest_cache' a/README_CANDIDATE.md b/README_CANDIDATE.md
+--- a/README_CANDIDATE.md	2026-08-16 17:20:54.408715770 +0000
++++ b/README_CANDIDATE.md	2026-08-16 17:33:19.264715770 +0000
+@@ -1,21 +1,18 @@
+-# DayAndMin3 Model-B strict missing-data skip fix4
++# DayAndMin3 Model-B strict missing-data skip fix5
+ 
+-## fix4 only
++## fix5 only
+ 
+-- `normalize_qlib_1m_frame()` no longer globally rejects duplicate `(instrument, datetime)` once rows are assignable to a concrete instrument/date.
+-- `aggregate_instrument_day()` converts attributable duplicate or unexpected minute coordinates into local `skipped_missing_data` and emits no 15m rows.
+-- Duplicate audit preserves `raw_row_count`, `duplicate_count`, `duplicate_timestamps`; unexpected-coordinate audit preserves the concrete timestamps.
+-- Other instruments on the same date continue independently.
+-- Global schema/parse/contract/hash failures remain global STOPs.
++ChatGPT2 fix4 CONDITIONAL PASS 后的单点输入边界修复：
+ 
+-## Unchanged hard rules
++- `aggregate_day_frame()` 在按 requested day/universe 逐标的处理前，对 normalize 后的全部输入做 scope fail-close；
++- 任一输入日期不是请求 day：`STOP_1M_TO_15M_SEMANTICS: OUT_OF_SCOPE_DATE`；
++- 任一输入 instrument 不属于请求 universe：`STOP_1M_TO_15M_SEMANTICS: OUT_OF_SCOPE_INSTRUMENT`；
++- 不允许通过先过滤当前 day/universe 静默丢弃越界行；
++- 当前 day + universe 内可归属的 duplicate/unexpected/partial/NaN/Inf 仍只 `skipped_missing_data` 当前 `(instrument,date)`，其它标的不受影响；
++- CSI300 固定300分母、T-2/T-1/T 每日15个 REAL bar、45/270+31=301、14:45 cutoff、no-fill、label/Test lock均不变。
+ 
+-- fixed CSI300 coverage denominator = 300;
+-- incomplete/partial/NaN/Inf/duplicate/unexpected minute input produces no 15m/301 feature row;
+-- no previous-close fill and no daily-frequency substitution;
+-- T-2/T-1/T each require 15 REAL bars before 45-bar/270+RAW31=301 eligibility;
+-- 14:45 cutoff, T+1 label isolation, development hard end and Test lock remain unchanged.
++## 运行边界
+ 
+-## Not executed
++仅纯测试、compileall、CLI help、patch/manifest/ZIP 自检。
+ 
+-No real Qlib read, full staging/full build, repair, materialize, publish, Train/Valid/Test, prediction, or backtest.
++未执行：`full_staging_fixture`、真实 Qlib、full staging/build、repair、materialize、publish、Train/Valid/Test、预测、回测。
+diff -ruN '--exclude=candidate.patch' '--exclude=candidate_manifest.json' '--exclude=__pycache__' '--exclude=*.pyc' '--exclude=.pytest_cache' a/TEST_RESULTS.log b/TEST_RESULTS.log
+--- a/TEST_RESULTS.log	2026-08-16 17:22:08.467673373 +0000
++++ b/TEST_RESULTS.log	2026-08-16 17:33:19.280715770 +0000
+@@ -1,9 +1,16 @@
+-FIX4_TARGETED_PROVIDER_TESTS: 10 passed, 25 deselected in 1.36s
+-ROOT_CAUSE_SEMANTICS: 51 passed in 0.60s
+-COMPILEALL: PASS
+-CLI_HELP: PASS (builder + interval audit + repair validator)
+-FULL_STAGING_FIXTURE: NOT_EXECUTED
+-REAL_QLIB_READ: NOT_EXECUTED
+-FULL_BUILD: NOT_EXECUTED
+-REPAIR_MATERIALIZE_PUBLISH: NOT_EXECUTED
+-TRAIN_TEST_PREDICTION_BACKTEST: NOT_EXECUTED
++fix5 targeted pure tests:
++9 passed, 29 deselected in 1.03s
++
++root-cause semantics pure tests:
++51 passed in 0.64s
++
++compileall: PASS
++CLI help: 3/3 PASS
++
++NOT EXECUTED:
++- full_staging_fixture
++- any real Qlib read
++- full staging/build
++- repair overlay
++- materialize/publish
++- Train/Valid/Test prediction/backtest
+diff -ruN '--exclude=candidate.patch' '--exclude=candidate_manifest.json' '--exclude=__pycache__' '--exclude=*.pyc' '--exclude=.pytest_cache' a/tests/test_model_b_15m_provider_candidate.py b/tests/test_model_b_15m_provider_candidate.py
+--- a/tests/test_model_b_15m_provider_candidate.py	2026-08-16 17:21:30.395592499 +0000
++++ b/tests/test_model_b_15m_provider_candidate.py	2026-08-16 17:32:24.584793049 +0000
+@@ -509,6 +509,51 @@
+     assert missing["unexpected_minute_timestamps"] == [pd.Timestamp("2022-12-01 15:00:00").isoformat()]
+ 
+ 
++def test_out_of_scope_date_row_globally_stops_before_day_filtering() -> None:
++    day = pd.Timestamp("2022-12-01")
++    raw = synthetic_1m("2022-12-01", instruments=("SH600000", "SZ000001"))
++    foreign = raw.loc[raw["instrument"].eq("SH600000")].iloc[[0]].copy()
++    foreign["datetime"] = pd.Timestamp("2022-12-02 09:31:00")
++    raw = pd.concat([raw, foreign], ignore_index=True)
++
++    with pytest.raises(builder.ProviderBuildError, match="OUT_OF_SCOPE_DATE"):
++        builder.aggregate_day_frame(raw, day=day, universe=["SH600000", "SZ000001"])
++
++
++def test_out_of_scope_instrument_row_globally_stops_before_universe_filtering() -> None:
++    day = pd.Timestamp("2022-12-01")
++    raw = synthetic_1m("2022-12-01", instruments=("SH600000", "SZ000001"))
++    foreign = raw.loc[raw["instrument"].eq("SH600000")].iloc[[0]].copy()
++    foreign["instrument"] = "SH601999"
++    raw = pd.concat([raw, foreign], ignore_index=True)
++
++    with pytest.raises(builder.ProviderBuildError, match="OUT_OF_SCOPE_INSTRUMENT"):
++        builder.aggregate_day_frame(raw, day=day, universe=["SH600000", "SZ000001"])
++
++
++def test_local_bad_instrument_still_skips_without_affecting_valid_peer_after_scope_guard() -> None:
++    day = pd.Timestamp("2022-12-01")
++    raw = synthetic_1m("2022-12-01", instruments=("SH600000", "SZ000001"))
++    duplicate = raw.loc[
++        raw["instrument"].eq("SH600000")
++        & raw["datetime"].eq(pd.Timestamp("2022-12-01 10:02:00"))
++    ].copy()
++    raw = pd.concat([raw, duplicate], ignore_index=True)
++
++    bars, audits = builder.aggregate_day_frame(
++        raw, day=day, universe=["SH600000", "SZ000001"]
++    )
++    assert len(bars) == 15
++    assert set(bars["instrument"]) == {"SZ000001"}
++    bad = audits.loc[audits["instrument"].eq("SH600000")].iloc[0]
++    good = audits.loc[audits["instrument"].eq("SZ000001")].iloc[0]
++    assert bad["status"] == builder.SKIPPED_MISSING_DATA
++    assert bad["missing_type"] == "DUPLICATE_MINUTE_COORDINATE"
++    assert good["status"] == "VALID"
++    report = _coverage_299_from_two_instrument_audit(audits, bad_instrument="SH600000")
++    assert report["coverage_by_day"]["2022-12-01"]["valid_instrument_count"] == 299
++
++
+ def test_unassignable_schema_error_still_globally_stops() -> None:
+     raw = synthetic_1m("2022-12-01", instruments=("SH600000",)).drop(columns=["instrument"])
+     with pytest.raises(builder.ProviderBuildError, match="missing Qlib columns"):
+diff -ruN '--exclude=candidate.patch' '--exclude=candidate_manifest.json' '--exclude=__pycache__' '--exclude=*.pyc' '--exclude=.pytest_cache' a/tools/build_model_b_15m_provider_staging.py b/tools/build_model_b_15m_provider_staging.py
+--- a/tools/build_model_b_15m_provider_staging.py	2026-08-16 17:19:22.375482438 +0000
++++ b/tools/build_model_b_15m_provider_staging.py	2026-08-16 17:32:04.952660868 +0000
+@@ -395,9 +395,34 @@
+ def aggregate_day_frame(frame: pd.DataFrame, *, day: pd.Timestamp, universe: Sequence[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+     normalized = normalize_qlib_1m_frame(frame)
+     day = pd.Timestamp(day).normalize()
++    normalized_universe = [normalize_instrument(value) for value in universe]
++    universe_set = set(normalized_universe)
++    if len(normalized_universe) != len(universe_set):
++        raise ProviderBuildError(f"{STOP_SEMANTICS}: requested universe contains duplicate instruments")
++
++    input_dates = normalized["datetime"].dt.normalize()
++    if input_dates.isna().any():
++        raise ProviderBuildError(f"{STOP_NO_1M}: normalized input contains unparseable/NaT datetime")
++    out_of_scope_dates = sorted(
++        str(pd.Timestamp(value).date())
++        for value in pd.Index(input_dates.unique())
++        if pd.Timestamp(value).normalize() != day
++    )
++    if out_of_scope_dates:
++        raise ProviderBuildError(
++            f"{STOP_SEMANTICS}: OUT_OF_SCOPE_DATE requested={day.date()} observed={out_of_scope_dates}"
++        )
++
++    observed_instruments = set(normalized["instrument"].astype(str).tolist())
++    out_of_scope_instruments = sorted(observed_instruments.difference(universe_set))
++    if out_of_scope_instruments:
++        raise ProviderBuildError(
++            f"{STOP_SEMANTICS}: OUT_OF_SCOPE_INSTRUMENT observed={out_of_scope_instruments}"
++        )
++
+     output: list[pd.DataFrame] = []
+     audits: list[dict[str, Any]] = []
+-    for instrument in universe:
++    for instrument in normalized_universe:
+         bars, audit = aggregate_instrument_day(normalized, day=day, instrument=instrument)
+         audits.append(audit)
+         if not bars.empty:

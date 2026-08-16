@@ -1,0 +1,65 @@
+{
+  "contract_name": "MODEL_B_STATIC_CSI300_300_UNIVERSE_ROOT_CAUSE_V1",
+  "coverage_denominator": 300,
+  "coverage_denominator_relaxed": false,
+  "development_read_hard_end": "2022-12-30",
+  "feature_missing_data_policy": {
+    "coverage_denominator": 300,
+    "daily_frequency_substitution_forbidden": true,
+    "feature_calculation_allowed_only_for_complete_real_15m_input": true,
+    "incomplete_instrument_date_action": "skipped_missing_data",
+    "membership_interval_is_data_availability_bound": false,
+    "policy_id": "SKIP_INSTRUMENT_DATE_NO_FILL_V1",
+    "previous_close_fill_forbidden": true,
+    "required_real_15m_bars_per_day": 15,
+    "required_sequence_bars": 45,
+    "required_sequence_days": 3,
+    "required_skip_audit_fields": [
+      "instrument",
+      "date",
+      "missing_type",
+      "actual_bar_count",
+      "last_timestamp"
+    ],
+    "skip_must_not_change_coverage_denominator": true,
+    "synthetic_feature_row_forbidden": true
+  },
+  "inactive_member_may_be_removed_from_denominator": false,
+  "inactive_member_may_be_synthetically_filled": false,
+  "membership_interval_is_data_availability_bound": false,
+  "membership_interval_semantics": {
+    "csi300_unique_component_count": 300,
+    "daily_trade_before_static_start_is_sufficient_proof": false,
+    "pit_source_must_exact_match_all_static_rows": true,
+    "required_claim": "CSI300_MEMBERSHIP_INTERVAL",
+    "required_evidence": [
+      "csi300_file_sha256",
+      "source_tree_sha256",
+      "generator_or_extractor_sha256",
+      "config_or_query_sha256",
+      "pit_membership_source_sha256",
+      "pit_membership_payload_sha256"
+    ],
+    "status": "UNPROVEN_UNTIL_SOURCE_LINEAGE_AND_PIT_EVIDENCE_PASS",
+    "unproven_stop_code": "STOP_CSI300_INTERVAL_SEMANTICS_UNPROVEN"
+  },
+  "repair_policy": {
+    "coverage_denominator": 300,
+    "daily_to_minute_synthesis_forbidden": true,
+    "independent_real_1m_source_required": true,
+    "repair_must_not_change_coverage_denominator": true,
+    "repair_overlay_construction_allowed_in_this_candidate": false
+  },
+  "root_cause_policy": {
+    "authoritative_missing_key_count": 38,
+    "authoritative_missing_keyset_required": true,
+    "classification_must_be_complete_for_every_missing_instrument_date": true,
+    "classification_must_be_mutually_exclusive": true,
+    "overlap_stop_code": "STOP_ROOT_CAUSE_CLASSIFICATION_OVERLAP",
+    "unclassified_stop_code": "STOP_ROOT_CAUSE_UNCLASSIFIED"
+  },
+  "schema_version": 1,
+  "test_access_locked": true,
+  "test_start": "2023-01-05",
+  "universe_mode": "STATIC_CSI300_300"
+}

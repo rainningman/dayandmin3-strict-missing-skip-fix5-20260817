@@ -1,0 +1,16 @@
+fix5 targeted pure tests:
+9 passed, 29 deselected in 1.03s
+
+root-cause semantics pure tests:
+51 passed in 0.64s
+
+compileall: PASS
+CLI help: 3/3 PASS
+
+NOT EXECUTED:
+- full_staging_fixture
+- any real Qlib read
+- full staging/build
+- repair overlay
+- materialize/publish
+- Train/Valid/Test prediction/backtest

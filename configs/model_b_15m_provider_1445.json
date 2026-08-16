@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "candidate_name": "DayAndMin3_ModelB_15M_Provider_1445",
+  "source_provider_uri": "C:\\qlib-work\\.qlib\\qlib_data\\cn_data_1min",
+  "target_provider_uri": "C:\\qlib-work\\.qlib\\qlib_data\\cn_data_15min_model_b_1445",
+  "source_frequency": "1min",
+  "target_frequency": "15min",
+  "universe": "csi300",
+  "expected_static_universe_count": 300,
+  "fields": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount"
+  ],
+  "development_read_hard_end": "2022-12-30",
+  "decision_time": "14:45:00",
+  "bars_per_day": 15,
+  "bar_timestamp_semantics": "bar_end",
+  "legacy_windows": [
+    [
+      "09:31",
+      "09:45",
+      "09:45"
+    ],
+    [
+      "09:46",
+      "10:00",
+      "10:00"
+    ],
+    [
+      "10:01",
+      "10:15",
+      "10:15"
+    ],
+    [
+      "10:16",
+      "10:30",
+      "10:30"
+    ],
+    [
+      "10:31",
+      "10:45",
+      "10:45"
+    ],
+    [
+      "10:46",
+      "11:00",
+      "11:00"
+    ],
+    [
+      "11:01",
+      "11:15",
+      "11:15"
+    ],
+    [
+      "11:16",
+      "11:30",
+      "11:30"
+    ],
+    [
+      "13:01",
+      "13:15",
+      "13:15"
+    ],
+    [
+      "13:16",
+      "13:30",
+      "13:30"
+    ],
+    [
+      "13:31",
+      "13:45",
+      "13:45"
+    ],
+    [
+      "13:46",
+      "14:00",
+      "14:00"
+    ],
+    [
+      "14:01",
+      "14:15",
+      "14:15"
+    ],
+    [
+      "14:16",
+      "14:30",
+      "14:30"
+    ],
+    [
+      "14:31",
+      "14:45",
+      "14:45"
+    ]
+  ],
+  "fill_policy": "no fill; any incomplete instrument/date is skipped before feature calculation",
+  "coverage_denominator_relaxed": false,
+  "nan_gate_relaxed": false,
+  "general_provider_1500_fix_is_separate": true,
+  "runtime_model_b_reads_1m": false,
+  "publish_default_execute": false,
+  "missing_data_policy": "SKIP_INSTRUMENT_DATE_NO_FILL_V1",
+  "feature_calculation_policy": {
+    "requires_complete_raw_1m_day": true,
+    "requires_exact_real_15m_bars_per_day": 15,
+    "requires_complete_T_minus_2_T_minus_1_T": true,
+    "on_incomplete_instrument_date": "skipped_missing_data",
+    "daily_substitution_allowed": false,
+    "synthetic_fill_allowed": false,
+    "coverage_denominator": 300
+  }
+}
